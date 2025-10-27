@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Rakhi 💖</title>
+<link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@700&display=swap" rel="stylesheet">
+<style>
+  body {
+    margin: 0;
+    height: 100vh;
+    background: linear-gradient(135deg, #ffc1cc, #ffe4ec);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow: hidden;
+    font-family: 'Dancing Script', cursive;
+  }
+
+  .envelope {
+    position: relative;
+    width: 90%;
+    max-width: 500px;
+    height: 350px;
+    background: #fff;
+    border-radius: 15px;
+    box-shadow: 0 0 25px rgba(0,0,0,0.2);
+    cursor: pointer;
+    transition: transform 0.3s ease;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 10;
+  }
+
+  .envelope:hover {
+    transform: scale(1.03);
+  }
+
+  .flap {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #ff99aa;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 0.8s ease-in-out;
+    transform-origin: top;
+  }
+
+  .card {
+    position: absolute;
+    width: 90%;
+    height: 80%;
+    background: #fff;
+    border-radius: 12px;
+    top: 10%;
+    left: 5%;
+    text-align: center;
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s ease;
+    padding: 20px;
+    box-sizing: border-box;
+    overflow: hidden;
+  }
+
+  .card h2 {
+    color: #ff3b6a;
+    font-size: 32px;
+    margin-bottom: 20px;
+  }
+
+  .card p {
+    color: #444;
+    font-size: 22px;
+    line-height: 1.6;
+    min-height: 80px;
+    letter-spacing: 1px;
+  }
+
+  .open .flap {
+    transform: rotateX(180deg);
+  }
+
+  .open .card {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .hearts {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .heart {
+    position: absolute;
+    bottom: -10px;
+    font-size: 20px;
+    color: #ff3b6a;
+    animation: floatUp 4s linear infinite;
+  }
+
+  @keyframes floatUp {
+    from { transform: translateY(0) scale(1); opacity: 1; }
+    to { transform: translateY(-600px) scale(1.5); opacity: 0; }
+  }
+
+  /* Fireworks */
+  .firework {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    pointer-events: none;
+    animation: explode 0.6s forwards;
+  }
+
+  @keyframes explode {
+    0% { transform: scale(1); opacity:1; }
+    50% { transform: scale(2); opacity:1; }
+    100% { transform: scale(0); opacity:0; }
+  }
+</style>
+</head>
+<body>
+
+<div class="envelope">
+  <div class="flap"></div>
+  <div class="card">
+    <h2>Happy Birthday, Rakhi 💕</h2>
+    <p id="typedMessage"></p>
+  </div>
+</div>
+
+<div class="hearts" id="hearts"></div>
+
+<script>
+const envelope = document.querySelector('.envelope');
+const heartsContainer = document.getElementById('hearts');
+
+// Open card on click or touch
+function openCard() {
+  envelope.classList.add('open');
+  for (let i = 0; i < 15; i++) createHeart();
+  typeMessage("You’re the reason my days are so beautiful. May God bless you with endless happiness and prosperity, and may all your dreams come true. Happy Birthday, my love 💖", document.getElementById('typedMessage'));
+}
+
+// Event listeners for mobile & desktop
+envelope.addEventListener('click', openCard);
+envelope.addEventListener('touchstart', openCard);
+
+function createHeart(x = null, y = null) {
+  const heart = document.createElement('div');
+  heart.classList.add('heart');
+  heart.innerHTML = '💖';
+  heart.style.left = (x !== null ? x : Math.random() * 100) + 'vw';
+  heart.style.animationDuration = (3 + Math.random() * 2) + 's';
+  heartsContainer.appendChild(heart);
+  setTimeout(() => heart.remove(), 5000);
+}
+
+function typeMessage(text, element) {
+  element.innerHTML = "";
+  let i = 0;
+  function typeLetter() {
+    if (i < text.length) {
+      element.innerHTML += text.charAt(i);
+      i++;
+      setTimeout(typeLetter, 100);
+    }
+  }
+  typeLetter();
+}
+
+// Fireworks on click/tap anywhere
+document.body.addEventListener('click', function(e){
+  for(let i=0;i<5;i++){
+    createHeart(e.clientX, e.clientY);
+    const firework = document.createElement('div');
+    firework.classList.add('firework');
+    firework.style.left = e.clientX + 'px';
+    firework.style.top = e.clientY + 'px';
+    firework.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(firework);
+    setTimeout(()=>firework.remove(),600);
+  }
+});
+
+document.body.addEventListener('touchstart', function(e){
+  const touch = e.touches[0];
+  for(let i=0;i<5;i++){
+    createHeart(touch.clientX, touch.clientY);
+    const firework = document.createElement('div');
+    firework.classList.add('firework');
+    firework.style.left = touch.clientX + 'px';
+    firework.style.top = touch.clientY + 'px';
+    firework.style.background = `hsl(${Math.random()*360},100%,50%)`;
+    document.body.appendChild(firework);
+    setTimeout(()=>firework.remove(),600);
+  }
+}, {passive:true});
+</script>
+
+</body>
+</html>
